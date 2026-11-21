@@ -1,31 +1,139 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0A0A0C;
+  --color-surface: #121317;
+  --color-elevated: #191B21;
+  --color-ink: #F4F3EF;
+  --color-ink-secondary: #A1A3AD;
+  --color-ink-muted: #828594;
+  --color-signal: #E11D2E;
+  --color-gold: #D9A74A;
+  --color-teal: #2DD4BF;
+  --color-ice: #38BDF8;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    background-color: #0A0A0C;
+    color: #F4F3EF;
   }
 
-  .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  body {
+    background-color: #0A0A0C;
+    color: #F4F3EF;
   }
 }
 
-/* Custom subtle telemetry scrollbar */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #E11D2E;
+  outline-offset: 2px;
+}
+
+/* Telemetry range slider */
+.telemetry-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #23262F;
+  cursor: pointer;
+}
+
+.telemetry-range:focus-visible {
+  outline: 2px solid #E11D2E;
+  outline-offset: 4px;
+}
+
+.telemetry-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #F4F3EF;
+  border: 2.5px solid var(--range-accent, #E11D2E);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.telemetry-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.telemetry-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #F4F3EF;
+  border: 2.5px solid var(--range-accent, #E11D2E);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.telemetry-range::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Carbon telemetry scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0e16;
+  background: #0A0A0C;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #23293a;
+  background: #262933;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #364059;
+  background: #3A3E4D;
 }

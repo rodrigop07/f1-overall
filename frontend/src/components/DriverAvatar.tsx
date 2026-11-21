@@ -49,18 +49,17 @@ export function DriverAvatar({
   reference,
   name,
   abbreviation,
-  teamColor = '#E10600',
+  teamColor = '#E11D2E',
   size = 'md',
   className = '',
 }: DriverAvatarProps) {
   const [url, setUrl] = useState<string | null>(() =>
     portraitCache.has(reference) ? (portraitCache.get(reference) ?? null) : null
   );
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedRef, setFailedRef] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
-    setImgFailed(false);
     if (portraitCache.has(reference)) {
       setUrl(portraitCache.get(reference) ?? null);
       return;
@@ -72,6 +71,8 @@ export function DriverAvatar({
       active = false;
     };
   }, [reference]);
+
+  const imgFailed = failedRef === reference;
 
   const initials =
     abbreviation ||
@@ -85,9 +86,9 @@ export function DriverAvatar({
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden rounded-full bg-[#161B26] flex items-center justify-center font-black tracking-tight text-slate-200 select-none ${SIZE_CLASSES[size]} ${className}`}
+      className={`relative shrink-0 overflow-hidden rounded-full bg-[#16181F] flex items-center justify-center font-display font-bold tracking-tight text-[#F4F3EF] select-none ${SIZE_CLASSES[size]} ${className}`}
       style={{
-        boxShadow: `0 0 0 2px ${teamColor || '#E10600'}`,
+        boxShadow: `0 0 0 2px ${teamColor || '#E11D2E'}`,
       }}
       title={name}
     >
@@ -96,14 +97,14 @@ export function DriverAvatar({
           src={url}
           alt={name}
           loading="lazy"
-          onError={() => setImgFailed(true)}
+          onError={() => setFailedRef(reference)}
           className="h-full w-full object-cover object-top"
         />
       ) : (
         <div
           className="flex h-full w-full items-center justify-center"
           style={{
-            background: `radial-gradient(circle at 30% 25%, ${teamColor}33, #0E121B 75%)`,
+            background: `radial-gradient(circle at 30% 25%, ${teamColor}2A, #121317 75%)`,
           }}
         >
           <span>{initials}</span>

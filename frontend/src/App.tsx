@@ -1,8 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { PageSkeleton } from './components/ui/SkeletonBlock';
 
 const SeasonRankingsPage = lazy(() =>
   import('./pages/SeasonRankingsPage').then((m) => ({ default: m.SeasonRankingsPage }))
@@ -35,17 +37,16 @@ const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
 
-function RouteFallback() {
-  return (
-    <div className="space-y-4">
-      <div className="h-32 animate-pulse rounded-2xl bg-white/5" />
-      <div className="h-72 animate-pulse rounded-2xl bg-white/5" />
-    </div>
-  );
-}
-
 export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
+
+  const handleOpenSearch = useCallback(() => {
+    setSearchOpen(true);
+  }, []);
+
+  const handleCloseSearch = useCallback(() => {
+    setSearchOpen(false);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -60,27 +61,38 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-[#090B10] text-slate-100">
-        <Navbar onOpenSearch={() => setSearchOpen(true)} />
-        <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<SeasonRankingsPage />} />
-              <Route path="/all-time" element={<AllTimeRankingsPage />} />
-              <Route path="/drivers/:driverRef" element={<DriverProfilePage />} />
-              <Route path="/compare" element={<ComparePage />} />
-              <Route path="/network" element={<NetworkPage />} />
-              <Route path="/sandbox" element={<SandboxPage />} />
-              <Route path="/races" element={<RaceExplorerPage />} />
-              <Route path="/races/:year/:roundNumber" element={<RaceExplorerPage />} />
-              <Route path="/teams" element={<TeamsLineagePage />} />
-              <Route path="/teams/:slug" element={<TeamsLineagePage />} />
-              <Route path="/what-if" element={<WhatIfPage />} />
-              <Route path="/sobre" element={<AboutPage />} />
-              <Route path="/about" element={<AboutPage />} />
-            </Routes>
-          </Suspense>
+      <div className="flex min-h-screen flex-col bg-[#0A0A0C] text-[#F4F3EF]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#E11D2E] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:outline-none"
+        >
+          Pular para o conteúdo principal
+        </a>
+        <Navbar onOpenSearch={handleOpenSearch} />
+        <CommandPalette open={searchOpen} onClose={handleCloseSearch} />
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12"
+        >
+          <ErrorBoundary>
+            <Suspense fallback={<PageSkeleton />}>
+              <Routes>
+                <Route path="/" element={<SeasonRankingsPage />} />
+                <Route path="/all-time" element={<AllTimeRankingsPage />} />
+                <Route path="/drivers/:driverRef" element={<DriverProfilePage />} />
+                <Route path="/compare" element={<ComparePage />} />
+                <Route path="/network" element={<NetworkPage />} />
+                <Route path="/sandbox" element={<SandboxPage />} />
+                <Route path="/races" element={<RaceExplorerPage />} />
+                <Route path="/races/:year/:roundNumber" element={<RaceExplorerPage />} />
+                <Route path="/teams" element={<TeamsLineagePage />} />
+                <Route path="/teams/:slug" element={<TeamsLineagePage />} />
+                <Route path="/what-if" element={<WhatIfPage />} />
+                <Route path="/sobre" element={<AboutPage />} />
+                <Route path="/about" element={<AboutPage />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </main>
         <Footer />
       </div>

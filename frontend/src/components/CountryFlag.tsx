@@ -166,9 +166,10 @@ export function CountryFlag({
   size = 'sm',
   showLabel = false,
 }: CountryFlagProps) {
-  const [imgError, setImgError] = useState(false);
+  const [failedIso2, setFailedIso2] = useState<string | null>(null);
   const iso2 = resolveIso2({ countryCode, nationality, country });
   const label = nationality || country || countryCode || '';
+  const imgError = iso2 !== null && failedIso2 === iso2;
 
   const dimClass =
     size === 'xs'
@@ -184,11 +185,11 @@ export function CountryFlag({
           src={`https://flagcdn.com/w40/${iso2}.png`}
           alt={label || iso2.toUpperCase()}
           loading="lazy"
-          onError={() => setImgError(true)}
-          className={`${dimClass} rounded-[2px] object-cover ring-1 ring-white/15 shrink-0`}
+          onError={() => setFailedIso2(iso2)}
+          className={`${dimClass} rounded-[2px] object-cover ring-1 ring-white/[0.15] shrink-0`}
         />
       ) : (
-        <span className="inline-flex items-center justify-center rounded bg-white/10 px-1 py-0.5 font-mono text-[9px] font-bold uppercase text-slate-300">
+        <span className="inline-flex items-center justify-center rounded bg-white/[0.08] px-1 py-0.5 font-mono text-[9px] font-bold uppercase text-[#D4D6DF]">
           {countryCode || iso2?.toUpperCase() || 'F1'}
         </span>
       )}
