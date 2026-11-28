@@ -1,3 +1,5 @@
+import { PILLARS } from '../constants/pillars';
+
 interface PillarBarsProps {
   pace: number;
   qualifying: number;
@@ -6,14 +8,6 @@ interface PillarBarsProps {
   experience: number;
   compact?: boolean;
 }
-
-const PILLARS = [
-  { key: 'pace', abbr: 'RIT', label: 'Ritmo de Corrida', weight: '35%', color: '#E10600' },
-  { key: 'qualifying', abbr: 'CLA', label: 'Classificação', weight: '25%', color: '#38BDF8' },
-  { key: 'consistency', abbr: 'CON', label: 'Consistência', weight: '20%', color: '#34D399' },
-  { key: 'racecraft', abbr: 'CMB', label: 'Combate', weight: '15%', color: '#FBBF24' },
-  { key: 'experience', abbr: 'EXP', label: 'Experiência', weight: '5%', color: '#A78BFA' },
-] as const;
 
 export function PillarBars({
   pace,
@@ -39,11 +33,13 @@ export function PillarBars({
           return (
             <div
               key={p.key}
-              className="rounded-lg bg-black/35 border border-white/5 px-1.5 py-1.5 text-center"
+              className="rounded-lg border border-white/[0.07] bg-[#0D0E12] px-1.5 py-1.5 text-center"
               title={`${p.label} (${p.weight}): ${val.toFixed(1)}`}
             >
-              <div className="text-[10px] font-semibold tracking-wider text-slate-400">{p.abbr}</div>
-              <div className="font-mono text-sm font-bold text-slate-100 tabular-nums">
+              <div className="font-mono text-[10px] font-semibold tracking-wider text-[#A1A3AD]">
+                {p.abbr}
+              </div>
+              <div className="font-mono text-sm font-bold text-[#F4F3EF] tabular-nums">
                 {Math.round(val)}
               </div>
             </div>
@@ -54,24 +50,24 @@ export function PillarBars({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {PILLARS.map((p) => {
         const val = values[p.key];
         const pct = Math.max(0, Math.min(100, ((val - 60) / 39) * 100));
         return (
-          <div key={p.key} className="space-y-1">
+          <div key={p.key} className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-300 font-medium">
+              <span className="font-medium text-[#D4D6DF]">
                 {p.label}{' '}
-                <span className="text-slate-500 font-mono text-[11px]">({p.weight})</span>
+                <span className="font-mono text-[11px] text-[#A1A3AD]">({p.weight})</span>
               </span>
-              <span className="font-mono font-bold text-white tabular-nums">
+              <span className="font-mono font-bold text-[#F4F3EF] tabular-nums">
                 {val.toFixed(1)}
               </span>
             </div>
-            <div className="h-2 w-full rounded-full bg-slate-800/90 overflow-hidden">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#23262F]">
               <div
-                className="h-full rounded-full transition-all duration-500"
+                className="h-full rounded-full transition-all duration-300"
                 style={{ width: `${pct}%`, backgroundColor: p.color }}
               />
             </div>
